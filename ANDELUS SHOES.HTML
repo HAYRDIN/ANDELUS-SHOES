@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANDELUS | Sneakers in Addis Ababa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+        }
+
+        .jiji-green { background-color: #3db83a; }
+        .jiji-green-text { color: #3db83a; }
+        .jiji-green-border { border-color: #3db83a; }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Custom scrollbar for brand list */
+        .filter-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .filter-scroll::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 jiji-green text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-4">
+                <!-- Logo & Brand Name -->
+                <div class="flex items-center flex-shrink-0 cursor-pointer gap-3">
+                  <img 
+    src="https://iili.io/fLx5EJe.md.jpg" 
+    alt="ANDELUS Logo" 
+    class="h-12 w-12 md:h-14 md:w-14 rounded-full object-contain border-2 border-white bg-white p-1"
+
+>
+
+                    <span class="text-xl md:text-2xl font-black tracking-tighter italic">ANDELUS</span>
+                </div>
+
+                <div class="hidden md:flex flex-1 max-w-2xl relative">
+                    <input
+                        id="searchInput"
+                        type="text"
+                        placeholder="I am looking for..."
+                        class="w-full py-2 px-4 pr-10 rounded-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-400"
+                    />
+                    <div class="absolute right-2 top-1/2 -translate-y-1/2 bg-white text-green-600 px-2 py-1 cursor-pointer">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <div class="hidden lg:flex items-center gap-2 cursor-pointer hover:opacity-80 transition">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span class="text-sm font-medium">Sell</span>
+                    </div>
+                    <div class="relative cursor-pointer" onclick="updateCart()">
+                        <i class="fa-solid fa-cart-shopping text-xl"></i>
+                        <span id="cartBadge" class="hidden absolute -top-2 -right-2 bg-yellow-400 text-[10px] text-black font-bold h-4 w-4 rounded-full flex items-center justify-center">0</span>
+                    </div>
+                    <button class="md:hidden" onclick="toggleMobileSidebar()">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumbs -->
+    <div class="bg-white border-b border-gray-200 py-3 px-4 hidden sm:block">
+        <div class="max-w-7xl mx-auto flex items-center text-sm text-gray-500 gap-2">
+            <span>Home</span>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            <span>Addis Ababa</span>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            <span class="font-semibold jiji-green-text">Sneakers</span>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- Sidebar -->
+            <aside id="sidebar" class="hidden lg:block lg:w-64 space-y-6">
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
+                    <h3 class="font-bold flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-sliders"></i> Filters
+                    </h3>
+                    
+                    <div class="space-y-1 filter-scroll max-h-[400px] overflow-y-auto">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 px-3">Brands</p>
+                        <div id="categoryList">
+                            <!-- Categories injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 p-4 rounded-lg border border-green-100">
+                    <p class="text-xs font-medium text-green-800 mb-1">Got something to sell?</p>
+                    <button class="w-full jiji-green text-white py-2 rounded font-bold text-sm shadow-sm hover:opacity-90 transition">
+                        POST AN AD
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="flex-1">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
+                    <h1 class="text-xl md:text-2xl font-bold text-slate-800">
+                        <span id="activeCategoryName">All</span> Sneakers in Addis Ababa
+                        <span id="itemCount" class="ml-2 text-sm font-normal text-gray-400"></span>
+                    </h1>
+                    <select class="bg-white border border-gray-200 text-sm px-3 py-2 rounded focus:outline-none w-full sm:w-auto">
+                        <option>Newest First</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                    </select>
+                </div>
+
+                <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Products injected here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="hidden text-center py-20 bg-white rounded-xl shadow-sm border border-dashed border-gray-300">
+                    <div class="bg-gray-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-magnifying-glass text-gray-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800">No results found</h3>
+                    <p class="text-gray-500 max-w-xs mx-auto mt-2">Try adjusting your filters or search terms.</p>
+                    <button onclick="resetFilters()" class="mt-6 jiji-green-text font-bold hover:underline">Clear all filters</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Navigation -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 py-3 flex justify-between items-center z-50">
+        <div class="flex flex-col items-center jiji-green-text" onclick="toggleMobileSidebar()">
+            <i class="fa-solid fa-filter text-lg"></i>
+            <span class="text-[10px] font-bold">Filters</span>
+        </div>
+        <button class="jiji-green text-white px-8 py-2 rounded-full font-bold text-sm shadow-lg shadow-green-100">
+            Post Ad
+        </button>
+        <div class="flex flex-col items-center text-gray-400">
+            <i class="fa-solid fa-user text-lg"></i>
+            <span class="text-[10px] font-bold">Profile</span>
+        </div>
+    </div>
+
+    <script>
+        const PRODUCTS = [
+            // LATEST BATCH
+            { id: 401, name: "New balance Metallic Gold", price: 5000, category: "Nike", image: "https://iili.io/fLnHUge.md.jpg", rating: 5.0, reviews: 10, location: "Bole, Addis Ababa" },
+            { id: 402, name: "New balance Military Blue", price: 5000, category: "Nike", image: "https://iili.io/fLndd8u.md.jpg", rating: 5.0, reviews: 8, location: "Addis Ababa" },
+            { id: 403, name: "New balance Low Panda", price: 4000, category: "Nike", image: "https://iili.io/fLn3s8F.md.jpg", rating: 4.8, reviews: 45, location: "Piassa" },
+            { id: 404, name: "Adidas campus OG Green", price: 3500, category: "Adidas", image: "https://iili.io/fLnKzsR.md.jpg", rating: 4.9, reviews: 12, location: "Megenagna" },
+            { id: 405, name: "Adidas campus OG Navy", price: 3500, category: "Adidas", image: "https://iili.io/fLnfGja.md.jpg", rating: 4.9, reviews: 15, location: "Bole" },
+            { id: 406, name: "Jordan 4 black", price: 4000, category: "Nike", image: "https://iili.io/fLnqjob.md.jpg", rating: 4.7, reviews: 22, location: "Addis Ababa" },
+
+            // SECOND BATCH
+            { id: 301, name: "Puma Suede XL Black/White", price: 3500, category: "Puma", image: "https://iili.io/fLCec5x.md.jpg", rating: 5.0, reviews: 14, location: "Bole, Addis Ababa" },
+            { id: 302, name: "Adidas Samba OG Black/White", price: 3500, category: "Adidas", image: "https://iili.io/fLCk02s.md.jpg", rating: 4.9, reviews: 21, location: "Addis Ababa" },
+            { id: 303, name: "Jordan low", price: 4000, category: "Puma", image: "https://iili.io/fLCvzP9.md.jpg", rating: 5.0, reviews: 18, location: "Piassa" },
+            { id: 304, name: "Air force", price: 3500, category: "Adidas", image: "https://iili.io/fLC8GX2.md.jpg", rating: 4.9, reviews: 32, location: "Megenagna" },
+
+            // PREVIOUS COLLECTION IMAGE
+            { id: 200, name: "Premium Samba Collection", price: 3500, category: "Adidas", image: "https://iili.io/fLCjz6G.md.jpg", rating: 5.0, reviews: 52, location: "Bole, Addis Ababa" },
+
+            // CORE INVENTORY
+            { id: 1, name: "Air Max Pulse", price: 4500, category: "Nike", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80", rating: 4.8, reviews: 124, location: "Addis Ababa" },
+            { id: 2, name: "Yeezy Boost 350", price: 4000, category: "Adidas", image: "https://images.unsplash.com/photo-1584735175315-9d5df23860e6?w=400&q=80", rating: 4.9, reviews: 89, location: "Bole, Addis Ababa" },
+            { id: 6, name: "Forum Low", price: 4100, category: "Adidas", image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&q=80", rating: 4.8, reviews: 77, location: "Merkato" },
+            { id: 7, name: "Jordan 1 Retro High", price: 4500, category: "Nike", image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80", rating: 5.0, reviews: 312, location: "Addis Ababa" }
+        ];
+
+        const CATEGORIES = ["All", "Nike", "Adidas", "Puma", "Reebok", "Converse", "Vans", "Asics"];
+        
+        let currentCategory = "All";
+        let cartCount = 0;
+
+        window.onload = () => {
+            renderCategories();
+            renderProducts();
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                renderProducts(e.target.value);
+            });
+        };
+
+        function renderCategories() {
+            const list = document.getElementById('categoryList');
+            list.innerHTML = CATEGORIES.map(cat => `
+                <button 
+                    onclick="selectCategory('${cat}')"
+                    class="category-btn w-full text-left px-3 py-2 rounded-md transition-all text-sm ${currentCategory === cat ? 'bg-green-50 text-green-700 font-semibold' : 'text-gray-600 hover:bg-gray-50'}"
+                    data-category="${cat}"
+                >
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function selectCategory(cat) {
+            currentCategory = cat;
+            document.getElementById('activeCategoryName').innerText = cat;
+            renderCategories();
+            renderProducts(document.getElementById('searchInput').value);
+        }
+
+        function renderProducts(searchQuery = "") {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            const filtered = PRODUCTS.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+                const matchesCat = currentCategory === "All" || p.category === currentCategory;
+                return matchesSearch && matchesCat;
+            });
+
+            document.getElementById('itemCount').innerText = `(${filtered.length} items)`;
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="product-card bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden transition-all duration-300">
+                    <div class="relative aspect-square overflow-hidden bg-gray-50">
+                        <img 
+                            src="${product.image}" 
+                            alt="${product.name}" 
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/400x400?text=${encodeURIComponent(product.name)}'; this.onerror=null;"
+                        >
+                        <button class="absolute top-2 right-2 p-2 bg-white/80 rounded-full text-gray-300 hover:text-red-500 transition">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                        <div class="absolute bottom-2 left-2">
+                            <span class="jiji-green text-white text-[10px] font-bold px-2 py-1 rounded">PRO</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[10px] font-bold jiji-green-text uppercase mb-1">${product.category}</p>
+                        <h3 class="font-semibold text-slate-800 truncate mb-1">${product.name}</h3>
+                        <div class="flex items-center gap-1 mb-2">
+                            <i class="fa-solid fa-star text-yellow-400 text-xs"></i>
+                            <span class="text-xs font-bold text-gray-700">${product.rating}</span>
+                            <span class="text-xs text-gray-400">(${product.reviews})</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-lg font-black text-slate-900">${product.price.toLocaleString()}</span>
+                                <span class="text-[10px] font-bold text-gray-500">ETB</span>
+                            </div>
+                            <div class="flex items-center gap-1 text-gray-400 mb-3">
+                                <i class="fa-solid fa-location-dot text-[10px]"></i>
+                                <span class="text-[11px] truncate">${product.location}</span>
+                            </div>
+                          <button onclick="updateCart()" class="w-full bg-slate-900 text-white py-2 rounded text-sm font-bold hover:bg-slate-800 transition">
+    +251949686311
+</button>
+
+
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateCart() {
+            cartCount++;
+            const badge = document.getElementById('cartBadge');
+            badge.innerText = cartCount;
+            badge.classList.remove('hidden');
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = "";
+            selectCategory("All");
+        }
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+            if(!sidebar.classList.contains('hidden')) {
+                sidebar.classList.add('fixed', 'inset-0', 'z-[60]', 'bg-white', 'p-6', 'w-full');
+            } else {
+                sidebar.classList.remove('fixed', 'inset-0', 'z-[60]', 'bg-white', 'p-6', 'w-full');
+            }
+        }
+    </script>
+    <script>
+function showContact(event) {
+    event.preventDefault();
+    window.location.href = "tel:+251949686311";
+}
+</script>
+
+</body>
+</html>
